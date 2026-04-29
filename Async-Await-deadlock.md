@@ -25,5 +25,9 @@ Kako u ovom primjeru dolazi do deadlock-a, step by step
 - continuation ceka UI thread da se oslobodi kako bi uzeo continuation u obradu
 
 
-**SynchronizationContext** je mehanizam koji osigurava da se odredjeni kod nastavi izvrsavati na UI threadu (npr kod koji se nalazi nakon await poziva)
+**SynchronizationContext** je mehanizam koji osigurava da se odredjeni kod nastavi izvrsavati na odgovarajucem threadu gdje npr za razlicite .net aplikacije imamo razlicite SynchronizationContext-e i svaki drugacije handla delegiranje posla:
+- DispatcherSynchronizationContext delegira UI threadu
+- WindowsFormsSynschronizationContext delegira UI threadu
+- AspNetSynchronizationContext delegira threadu iz thread poola 
+
 **Continuation** je kod koji se registruje da se izvrsi nakon odradjene await operacije
